@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KlinikCare Moderator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="site-header">
+        <a class="brand" href="./dashboard.html">KlinikCare</a>
+        <div class="header-actions">
+          <a class="secondary-button" href="./dashboard.html">Dashboard</a>
+          <button id="logoutButton" class="header-button" type="button">Logout</button>
+        </div>
+      </header>
+
+      <section class="shell">
+        <section class="overview">
+          <p class="eyebrow">Moderator</p>
+          <h1 class="section-title">Moderasi data dan approval operasional.</h1>
+          <p class="subcopy">
+            Moderator bisa approve data, moderasi perubahan, dan melihat log
+            terbatas. Moderator tidak bisa menghapus user atau melihat semua log.
+          </p>
+        </section>
+
+        <div class="card-grid" style="margin-top: 18px;">
+          <section class="card">
+            <h2>Approval Data</h2>
+            <p>Setujui atau edit data obat, resep, atau catatan sebelum aktif.</p>
+            <div class="action-row">
+              <button id="approveButton" class="primary-button" type="button">
+                Approve data
+              </button>
+              <button id="editButton" class="secondary-button" type="button">
+                Edit data
+              </button>
+            </div>
+            <p id="moderationMessage" class="status-message"></p>
+          </section>
+
+          <section class="card">
+            <h2>Hak Akses</h2>
+            <div id="moderatorPermissions" class="action-row"></div>
+          </section>
+        </div>
+
+        <section class="table-card">
+          <p class="eyebrow">Approval Stok</p>
+          <h2>Antrian approval stok obat</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Obat</th>
+                  <th>Jumlah</th>
+                  <th>Request By</th>
+                  <th>Status</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="stockApprovalBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="table-card">
+          <p class="eyebrow">Resep</p>
+          <h2>Transaksi resep yang tersedia</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Kode Resep</th>
+                  <th>Pasien</th>
+                  <th>Obat</th>
+                  <th>Jumlah</th>
+                  <th>Dosis</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="prescriptionBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="table-card">
+          <p class="eyebrow">Limited Logs</p>
+          <h2>Log terbatas Moderator</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Username</th>
+                  <th>Role</th>
+                  <th>Action</th>
+                  <th>Keterangan</th>
+                  <th>Waktu</th>
+                </tr>
+              </thead>
+              <tbody id="logTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="./js/rbac.js"></script>
+    <script src="./js/logger.js"></script>
+    <script src="./js/auth.js"></script>
+    <script>
+      async function renderStockApprovals() {
+        const db = await window.Auth.getDatabase();
+        const tbody = document.getElementById("stockApprovalBody");
+        tbody.innerHTML = db.stock_requests
+          .map((item) => {
+            const medicine = db.medicines.find((entry) => entry.id === item.medicineId);
+            return `
+              <tr>
+                <td>${medicine ? medicine.nama : "-"}</td>
+                <td>${item.jumlah}</td>
+                <td>${item.requestedBy}</td>
+                <td>${item.status}</td>
+                <td>
+                  <button class="primary-button" type="button" onclick="approveStock(${item.id})">
+                    Approve
+                  </button>
+                </td>
+              </tr>
+            `;
+          })
+          .join("");
+      }
+
+      async function renderPrescriptions() {
+        const db = await window.Auth.getDatabase();
+        const tbody = document.getElementById("prescriptionBody");
+        tbody.innerHTML = db.prescriptions
+          .map((item) => {
+            const patient = db.patients.find((entry) => entry.id === item.patientId);
+            const medicine = db.medicines.find((entry) => entry.id === item.medicineId);
+            return `
+              <tr>
+                <td>${item.kode_resep}</td>
+                <td>${patient ? patient.nama : "-"}</td>
+                <td>${medicine ? medicine.nama : "-"}</td>
+                <td>${item.jumlah}</td>
+                <td>${item.dosis}</td>
+                <td>${item.status}</td>
+              </tr>
+            `;
+          })
+          .join("");
+      }
+
+      async function renderLogs() {
+        const db = await window.Auth.getDatabase();
+        const tbody = document.getElementById("logTableBody");
+        const allowed = ["LOGIN", "LOGOUT", "APPROVE", "EDIT", "VIEW"];
+        const logs = db.activity_logs.filter((item) => allowed.includes(item.action));
+
+        tbody.innerHTML = logs
+          .map(
+            (item) => `
+              <tr>
+                <td>${item.username}</td>
+                <td>${item.role}</td>
+                <td>${item.action}</td>
+                <td>${item.keterangan}</td>
+                <td>${window.Auth.formatDate(item.waktu)}</td>
+              </tr>
+            `,
+          )
+          .join("");
+      }
+
+      async function approveStock(id) {
+        await window.Auth.updateDatabase((db) => {
+          const request = db.stock_requests.find((item) => item.id === id);
+          if (!request || request.status === "approved") {
+            return;
+          }
+
+          request.status = "approved";
+
+          const medicine = db.medicines.find((item) => item.id === request.medicineId);
+          if (medicine) {
+            medicine.stok += request.jumlah;
+          }
+        });
+
+        await window.Logger.logAction(
+          "APPROVE",
+          `Menyetujui approval stok request #${id}.`,
+        );
+        await renderStockApprovals();
+        await renderPrescriptions();
+        await renderLogs();
+      }
+
+      window.approveStock = approveStock;
+
+      async function initModerator() {
+        const session = window.Auth.requireRole(["Moderator"]);
+        if (!session) {
+          return;
+        }
+
+        await window.Logger.logAction("VIEW", "Mengakses halaman moderator.");
+
+        document.getElementById("moderatorPermissions").innerHTML =
+          (window.RBAC.rolePermissions[session.role] || [])
+            .map((item) => `<span class="badge">${item}</span>`)
+            .join("");
+
+        await renderStockApprovals();
+        await renderPrescriptions();
+        await renderLogs();
+      }
+
+      document
+        .getElementById("approveButton")
+        .addEventListener("click", async () => {
+          await window.Logger.logAction(
+            "APPROVE",
+            "Menyetujui data resep/obat dari antrian moderasi.",
+          );
+          document.getElementById("moderationMessage").textContent =
+            "Data berhasil di-approve.";
+          await renderLogs();
+        });
+
+      document
+        .getElementById("editButton")
+        .addEventListener("click", async () => {
+          await window.Logger.logAction(
+            "EDIT",
+            "Mengedit data sebelum disetujui.",
+          );
+          document.getElementById("moderationMessage").textContent =
+            "Perubahan data berhasil dicatat.";
+          await renderLogs();
+        });
+
+      document
+        .getElementById("logoutButton")
+        .addEventListener("click", () => window.Auth.logout());
+
+      initModerator();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KlinikCare Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-layout">
+      <aside class="sidebar">
+        <div class="sidebar-brand">
+          <h1>KlinikCare</h1>
+          <p>Sistem Manajemen Klinik / Apotek</p>
+        </div>
+
+        <div class="sidebar-group">
+          <span class="sidebar-label">Menu Utama</span>
+          <a class="nav-link active" href="./dashboard.html"><span>Dashboard</span><span>01</span></a>
+          <a class="nav-link" id="navRolePage" href="./dashboard.html"><span>Halaman Role</span><span>02</span></a>
+        </div>
+
+        <div class="sidebar-group">
+          <span class="sidebar-label">Modul</span>
+          <a class="nav-link" href="#ringkasan"><span>Ringkasan Sistem</span><span>03</span></a>
+          <a class="nav-link" href="#operasional"><span>Operasional</span><span>04</span></a>
+          <a class="nav-link" href="#logs"><span>Log Aktivitas</span><span>05</span></a>
+        </div>
+
+        <div class="sidebar-spacer"></div>
+        <div class="sidebar-footer">Akses akan menyesuaikan role pengguna yang sedang login.</div>
+      </aside>
+
+      <section class="main-area">
+        <div class="topbar">
+          <div class="quick-links">
+            <span class="header-pill">Realtime Clinic Overview</span>
+            <span class="header-pill">Hak Akses Pengguna</span>
+          </div>
+
+          <div class="topbar-card">
+            <div class="topbar-avatar" id="avatarInitial">CC</div>
+            <div class="topbar-meta">
+              <strong id="sessionBadge">Memuat user...</strong>
+              <span id="roleDescriptionTop">Hak akses sesuai role</span>
+            </div>
+            <button id="logoutButton" class="header-button" type="button">Logout</button>
+          </div>
+        </div>
+
+        <section class="shell content-stack">
+          <section class="overview" id="ringkasan">
+            <p class="eyebrow">Dashboard</p>
+            <h1 class="section-title">Kontrol utama operasional klinik dan apotek.</h1>
+            <p id="welcomeText" class="subcopy"></p>
+            <div class="action-row">
+              <a id="rolePageLink" class="primary-button" href="./dashboard.html">Buka halaman role</a>
+              <a class="secondary-button" href="./index.html">Kembali ke login</a>
+            </div>
+          </section>
+
+          <section class="metric-grid">
+            <article class="metric-card">
+              <span class="metric-label">Total Akun</span>
+              <strong id="userCount" class="metric-value">0</strong>
+              <span class="metric-meta">Pengguna sistem aktif</span>
+            </article>
+            <article class="metric-card">
+              <span class="metric-label">Data Obat</span>
+              <strong id="medicineCount" class="metric-value">0</strong>
+              <span class="metric-meta">Item obat terdaftar</span>
+            </article>
+            <article class="metric-card">
+              <span class="metric-label">Data Pasien</span>
+              <strong id="patientCount" class="metric-value">0</strong>
+              <span class="metric-meta">Rekam pasien klinik</span>
+            </article>
+            <article class="metric-card">
+              <span class="metric-label">Transaksi Resep</span>
+              <strong id="prescriptionCount" class="metric-value">0</strong>
+              <span class="metric-meta">Resep yang tersimpan</span>
+            </article>
+          </section>
+
+          <section class="panel-grid" id="operasional">
+            <article class="card">
+              <p class="eyebrow">Role Summary</p>
+              <h2 id="roleTitle">Memuat role...</h2>
+              <p id="roleDescription"></p>
+              <div id="permissionBadges" class="action-row"></div>
+            </article>
+
+            <article class="quick-panel">
+              <p class="eyebrow">Operasional</p>
+              <h2>Fokus hari ini</h2>
+              <div class="stat-list">
+                <div class="stat-item">
+                  <strong id="pendingApprovalCount">0</strong>
+                  <span>Approval stok pending</span>
+                </div>
+                <div class="stat-item">
+                  <strong id="permissionCount">0</strong>
+                  <span>Total hak akses</span>
+                </div>
+                <div class="stat-item">
+                  <strong id="logCount">0</strong>
+                  <span>Log aktivitas</span>
+                </div>
+              </div>
+            </article>
+          </section>
+
+          <section class="table-card" id="logs">
+            <p class="eyebrow">Activity Preview</p>
+            <h2>Ringkasan log sistem terbaru</h2>
+            <p class="mini-note">
+              Admin melihat semua log, Moderator melihat log terbatas, dan User
+              tidak bisa melihat log penuh.
+            </p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Username</th>
+                    <th>Role</th>
+                    <th>Action</th>
+                    <th>Keterangan</th>
+                    <th>Waktu</th>
+                  </tr>
+                </thead>
+                <tbody id="logTableBody"></tbody>
+              </table>
+            </div>
+            <p id="emptyLogs" class="empty-state hidden">Belum ada aktivitas.</p>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <div class="floating-actions">
+      <a href="#ringkasan" title="Ringkasan">R</a>
+      <a href="#operasional" title="Operasional">O</a>
+      <a href="#logs" title="Logs">L</a>
+    </div>
+
+    <script src="./js/rbac.js"></script>
+    <script src="./js/logger.js"></script>
+    <script src="./js/auth.js"></script>
+    <script>
+      const roleDescriptions = {
+        Admin:
+          "Akses penuh untuk kelola user, kelola role, hapus data atau konten, ban user, serta melihat semua log aktivitas klinik.",
+        Moderator:
+          "Akses moderasi untuk approve data, melakukan validasi, dan melihat log terbatas tanpa menghapus user.",
+        User:
+          "Akses dasar untuk melihat informasi dan mengedit profil sendiri tanpa akses ke log sistem.",
+      };
+
+      const rolePageMap = {
+        Admin: "./admin.html",
+        Moderator: "./moderator.html",
+        User: "./user.html",
+      };
+
+      const actionAccess = {
+        Admin: ["LOGIN", "LOGOUT", "CREATE", "EDIT", "DELETE", "APPROVE", "BAN", "VIEW"],
+        Moderator: ["LOGIN", "LOGOUT", "APPROVE", "EDIT", "VIEW"],
+        User: ["LOGIN", "LOGOUT", "VIEW", "EDIT"],
+      };
+
+      async function initDashboard() {
+        const session = await window.Auth.requireAuth();
+        if (!session) {
+          return;
+        }
+
+        const db = await window.Auth.getDatabase();
+        const permissions = window.RBAC.rolePermissions[session.role] || [];
+
+        document.getElementById("sessionBadge").textContent =
+          `${session.displayName} | ${session.role}`;
+        document.getElementById("roleDescriptionTop").textContent =
+          roleDescriptions[session.role];
+        document.getElementById("welcomeText").textContent =
+          `Halo ${session.displayName}. Anda login sebagai ${session.role}. Dashboard ini merangkum modul obat, pasien, resep, stok, dan aktivitas sistem agar operasional klinik lebih mudah dipantau.`;
+        document.getElementById("roleTitle").textContent = session.role;
+        document.getElementById("roleDescription").textContent =
+          roleDescriptions[session.role];
+        document.getElementById("rolePageLink").href = rolePageMap[session.role];
+        document.getElementById("navRolePage").href = rolePageMap[session.role];
+        document.getElementById("userCount").textContent = db.users.length;
+        document.getElementById("medicineCount").textContent = db.medicines.length;
+        document.getElementById("patientCount").textContent = db.patients.length;
+        document.getElementById("prescriptionCount").textContent =
+          db.prescriptions.length;
+        document.getElementById("pendingApprovalCount").textContent =
+          db.stock_requests.filter((item) => item.status === "pending").length;
+        document.getElementById("permissionCount").textContent = permissions.length;
+        document.getElementById("logCount").textContent = db.activity_logs.length;
+        document.getElementById("avatarInitial").textContent =
+          session.displayName.slice(0, 2).toUpperCase();
+
+        const badgeWrap = document.getElementById("permissionBadges");
+        badgeWrap.innerHTML = permissions
+          .map((item) => `<span class="badge">${item}</span>`)
+          .join("");
+
+        const allowedActions = actionAccess[session.role];
+        const logs =
+          session.role === "Admin"
+            ? db.activity_logs
+            : db.activity_logs.filter((item) => allowedActions.includes(item.action));
+
+        const tbody = document.getElementById("logTableBody");
+        const empty = document.getElementById("emptyLogs");
+
+        if (session.role === "User") {
+          tbody.innerHTML =
+            '<tr><td colspan="5">Akses ditolak. User tidak bisa melihat log.</td></tr>';
+        } else if (logs.length === 0) {
+          empty.classList.remove("hidden");
+        } else {
+          tbody.innerHTML = logs
+            .slice(0, 8)
+            .map(
+              (item) => `
+                <tr>
+                  <td>${item.username}</td>
+                  <td>${item.role}</td>
+                  <td>${item.action}</td>
+                  <td>${item.keterangan}</td>
+                  <td>${window.Auth.formatDate(item.waktu)}</td>
+                </tr>
+              `,
+            )
+            .join("");
+        }
+      }
+
+      document
+        .getElementById("logoutButton")
+        .addEventListener("click", () => window.Auth.logout());
+
+      initDashboard();
+    </script>
+  </body>
+</html>

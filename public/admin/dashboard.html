@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/admin/admin.css" />
+  </head>
+  <body>
+    <main class="dashboard-layout">
+      <section class="dashboard-header">
+        <div>
+          <p class="eyebrow">Dashboard</p>
+          <h1>RBAC Admin Panel</h1>
+          <p id="userMeta" class="muted"></p>
+        </div>
+
+        <button id="logoutButton" class="secondary-button" type="button">
+          Logout
+        </button>
+      </section>
+
+      <section class="dashboard-grid">
+        <article class="card">
+          <h2>Hak Akses</h2>
+          <pre id="dashboardData" class="code-block">Memuat data...</pre>
+        </article>
+
+        <article class="card">
+          <h2>Admin Users</h2>
+          <pre id="usersData" class="code-block">Memuat data...</pre>
+        </article>
+
+        <article class="card">
+          <h2>Moderator Area</h2>
+          <pre id="moderationData" class="code-block">Memuat data...</pre>
+        </article>
+
+        <article class="card">
+          <h2>Activity Logs</h2>
+          <pre id="logsData" class="code-block">Memuat data...</pre>
+        </article>
+      </section>
+    </main>
+
+    <script src="/admin/dashboard.js"></script>
+  </body>
+</html>

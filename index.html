@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KlinikCare Login</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.min.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="site-header">
+        <a class="brand" href="./index.html">KlinikCare</a>
+        <div class="header-actions">
+          <span class="header-pill">Hak Akses Pengguna</span>
+          <span class="header-pill">Klinik / Apotek</span>
+        </div>
+      </header>
+
+      <section class="hero">
+        <section class="hero-copy">
+          <p class="eyebrow">Admin Login</p>
+          <h1>Masuk ke sistem manajemen klinik dan apotek.</h1>
+          <p class="subcopy">
+            Panel ini digunakan untuk login admin, moderator, dan user dengan
+            session `localStorage`, redirect sesuai role, serta pencatatan log
+            `user`, `action`, dan `waktu`.
+          </p>
+
+          <div class="auth-card">
+            <div class="auth-card-header">
+              <p class="eyebrow">Login</p>
+            </div>
+
+            <form id="loginForm" class="auth-form">
+              <div class="form-group">
+                <label for="username">Username</label>
+                <input
+                  id="username"
+                  class="form-input"
+                  name="username"
+                  placeholder="Masukkan username"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="password">Password</label>
+                <input
+                  id="password"
+                  class="form-input"
+                  name="password"
+                  type="password"
+                  placeholder="Masukkan password"
+                  required
+                />
+              </div>
+
+              <button class="primary-button" type="submit">Login</button>
+              <p id="statusMessage" class="status-message"></p>
+            </form>
+          </div>
+
+          <div class="demo-note">
+            <strong>Akun demo</strong><br />
+            `admin / admin123`<br />
+            `moderator / mod123`<br />
+            `user1 / user123`
+          </div>
+        </section>
+
+        <div
+          class="hero-media"
+          role="img"
+          aria-label="Visual panel klinik dan apotek"
+        ></div>
+      </section>
+    </main>
+
+    <script src="./js/rbac.js"></script>
+    <script src="./js/logger.js"></script>
+    <script src="./js/auth.js"></script>
+    <script>
+      const loginForm = document.getElementById("loginForm");
+      const statusMessage = document.getElementById("statusMessage");
+
+      (async function init() {
+        await window.Auth.seedDatabase();
+        const session = window.Auth.getSession();
+        if (session) {
+          window.location.href = "./dashboard.html";
+        }
+      })();
+
+      loginForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        statusMessage.textContent = "Memeriksa kredensial...";
+
+        const formData = new FormData(loginForm);
+        const result = await window.Auth.login(
+          formData.get("username"),
+          formData.get("password"),
+        );
+
+        if (!result.ok) {
+          statusMessage.textContent = result.message;
+          return;
+        }
+
+        statusMessage.textContent = "Login berhasil. Mengalihkan...";
+        window.location.href = result.redirectTo;
+      });
+    </script>
+  </body>
+</html>

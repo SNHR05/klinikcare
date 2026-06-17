@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/admin/admin.css" />
+  </head>
+  <body>
+    <main class="auth-layout">
+      <section class="auth-panel auth-brand">
+        <p class="eyebrow">Admin Access</p>
+        <h1>Masuk ke panel admin.</h1>
+        <p>
+          Login untuk mengakses dashboard, RBAC 3 level, dan log aktivitas
+          pengguna.
+        </p>
+
+        <div class="demo-box">
+          <strong>Akun demo</strong>
+          <span>Admin: admin@example.com / admin123</span>
+          <span>Moderator: moderator@example.com / admin123</span>
+          <span>User: user@example.com / admin123</span>
+        </div>
+      </section>
+
+      <section class="auth-panel">
+        <form id="loginForm" class="auth-form">
+          <div>
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" required />
+          </div>
+
+          <div>
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" required />
+          </div>
+
+          <button type="submit">Login</button>
+          <p id="formMessage" class="form-message"></p>
+        </form>
+      </section>
+    </main>
+
+    <script src="/admin/login.js"></script>
+  </body>
+</html>

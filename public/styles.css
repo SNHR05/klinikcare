@@ -1,0 +1,237 @@
+:root {
+  --bg: #ffffff;
+  --panel: #eff0f4;
+  --text: #101010;
+  --muted: #545454;
+  --line: #e6e6e6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: "Manrope", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+}
+
+.page {
+  min-height: 100vh;
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 20px;
+  background: #ffffff;
+}
+
+.brand {
+  font-size: clamp(2rem, 3vw, 2.5rem);
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.header-actions a,
+.menu-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.header-actions svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.menu-button {
+  position: relative;
+}
+
+.menu-button span {
+  position: absolute;
+  width: 20px;
+  height: 1.8px;
+  background: currentColor;
+  border-radius: 999px;
+}
+
+.menu-button span:first-child {
+  transform: translateY(-4px);
+}
+
+.menu-button span:last-child {
+  transform: translateY(4px);
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1.03fr;
+  min-height: calc(100vh - 76px);
+}
+
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: clamp(40px, 7vw, 80px);
+  background: var(--panel);
+}
+
+.eyebrow {
+  margin: 0 0 22px;
+  font-size: 1rem;
+  color: #303030;
+}
+
+.hero-copy h1 {
+  margin: 0;
+  max-width: 8ch;
+  font-size: clamp(3.6rem, 7vw, 5.7rem);
+  line-height: 0.95;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.subcopy {
+  margin: 24px 0 36px;
+  font-size: 1.05rem;
+  color: var(--muted);
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 146px;
+  padding: 16px 28px;
+  border-radius: 999px;
+  background: #000000;
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.hero-media {
+  min-height: 520px;
+  background-image: url("https://www.hostinger.com/id/tutorial/wp-content/uploads/sites/37/2024/03/homepage-foundry.png");
+  background-size: cover;
+  background-position: right center;
+}
+
+.collection {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr 1fr;
+  gap: 1px;
+  background: var(--line);
+}
+
+.collection article {
+  padding: 28px 24px;
+  background: #ffffff;
+}
+
+.section-label {
+  display: inline-block;
+  margin-bottom: 14px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #707070;
+}
+
+.collection h2 {
+  margin: 0;
+  max-width: 12ch;
+  font-size: clamp(2rem, 3vw, 3rem);
+  line-height: 0.96;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.collection p {
+  margin: 0;
+  max-width: 30ch;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+@media (max-width: 900px) {
+  .hero,
+  .collection {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    min-height: auto;
+  }
+
+  .hero-media {
+    min-height: 420px;
+    background-position: center;
+  }
+}
+
+@media (max-width: 640px) {
+  .site-header {
+    padding: 16px;
+  }
+
+  .brand {
+    font-size: 1.8rem;
+  }
+
+  .hero-copy {
+    padding: 32px 24px 36px;
+  }
+
+  .hero-copy h1 {
+    font-size: 3.2rem;
+  }
+
+  .subcopy {
+    margin-bottom: 28px;
+  }
+
+  .collection article {
+    padding: 24px 18px;
+  }
+}
